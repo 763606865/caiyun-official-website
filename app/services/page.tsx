@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Braces, LayoutDashboard, Monitor, Settings2 } from "lucide-react";
 import { CtaBand, PageHero } from "@/components/site/marketing";
+import { products } from "@/config/products";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "服务 — 码上云软件外包与系统交付",
-  description: "码上云软件外包覆盖 Web、微信小程序、Android、iOS 与鸿蒙，并交付彩云 OA、在线教培、医疗、MES 与企业官网 CMS。后端按业务场景选择合适的语言。",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "南昌软件外包服务 — 码上云",
+  description: "码上云（江西码上云信息技术有限公司）在南昌提供软件外包，覆盖 Web、微信小程序、Android、iOS 与鸿蒙，并交付彩云 OA、在线教培、医疗、MES 与企业官网 CMS。",
+  path: "/services/",
+});
 
 const services = [
   { id: "web", icon: Monitor, tone: "border-blue-100 bg-blue-50 text-blue-600", title: "企业 Web 应用", text: "建设官网、业务门户与客户自助入口，也可以直接落在企业官网 CMS 上，让栏目和页面由业务人员发布。重点放在信息架构、表单流程与后续扩展空间。" },
@@ -35,7 +39,7 @@ export default function ServicesPage() {
       <PageHero
         eyebrow="服务"
         title="软件外包服务，按业务阶段拆清交付边界"
-        lead="从办公协同、在线课堂、医疗就诊，到生产执行和官网内容，码上云按业务阶段交付可上线的系统。同一套能力可以落到 Web、微信小程序、Android、iOS 和鸿蒙。"
+        lead="团队主要在江西南昌交付。从办公协同、在线课堂、医疗就诊，到生产执行和官网内容，码上云按业务阶段交付可上线的系统。同一套能力可以落到 Web、微信小程序、Android、iOS 和鸿蒙。"
       />
       <section className="mx-auto grid max-w-6xl gap-5 px-5 py-20 sm:px-8 md:grid-cols-2">
         {services.map((item) => (
@@ -76,6 +80,20 @@ export default function ServicesPage() {
         <div className="mt-8 rounded-2xl bg-[radial-gradient(circle_at_100%_0%,rgba(34,211,238,0.35),transparent_42%),linear-gradient(135deg,#1e1b4b,#4c1d95_55%,#2563eb)] p-6 text-white sm:p-8">
           <h3 className="text-xl font-semibold">AI 赋能如何进入交付</h3>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-white/90">我们不会把「上了大模型」当成项目目标。更常见的做法是：先找到重复劳动高、信息检索慢、人工抄写多的环节，再把摘要、分类、检索或辅助填写嵌进现有流程，并保留人工复核。这样 AI 成为业务系统的能力层，而不是独立演示页。</p>
+        </div>
+      </section>
+      <section className="border-t border-slate-200 bg-slate-50">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
+          <p className="text-sm font-semibold text-primary">产品线</p>
+          <h2 className="mt-2 text-3xl font-semibold tracking-tight">服务可以落在这五条产品线上</h2>
+          <div className="mt-8 grid gap-4 md:grid-cols-2">
+            {products.map((product) => (
+              <Link key={product.slug} href={product.href} className="rounded-xl border border-slate-200 bg-white p-5 hover:border-primary">
+                <h3 className="text-lg font-semibold">{product.name}</h3>
+                <p className="mt-2 text-sm leading-7 text-slate-600">{product.summary}</p>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
       <CtaBand title="不确定该从哪一块开始？" text="把现状系统、痛点与预期时间告诉我们，我们会建议更合适的切入范围与技术路径。" />

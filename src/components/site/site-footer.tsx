@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { products } from "@/config/products";
 import { siteConfig } from "@/config/site";
 import { BrandLogo } from "./brand-logo";
 
@@ -7,13 +8,7 @@ const navigation = [
   { label: "案例", href: "/cases" },
   { label: "关于", href: "/about" },
   { label: "联系", href: "/contact" },
-];
-
-const business = [
-  { label: "企业 Web 应用", href: "/services#web" },
-  { label: "管理系统", href: "/services#admin" },
-  { label: "后端与 API", href: "/services#api" },
-  { label: "预约沟通", href: "/contact" },
+  { label: "隐私政策", href: "/privacy" },
 ];
 
 export function SiteFooter() {
@@ -25,11 +20,16 @@ export function SiteFooter() {
             <BrandLogo inverted />
           </Link>
           <p className="mt-5 max-w-sm text-sm leading-7 text-slate-400">
-            软件外包与多端交付：Web、微信小程序、Android、iOS、鸿蒙。产品覆盖 OA、教培、医疗、MES 与官网 CMS。
+            {siteConfig.legalName}。软件外包与多端交付：Web、微信小程序、Android、iOS、鸿蒙。产品覆盖 OA、教培、医疗、MES 与官网 CMS。
+          </p>
+          <p className="mt-4 text-sm leading-7">
+            <a className="hover:text-white" href={siteConfig.phoneHref}>{siteConfig.phone}</a>
+            <span className="mx-2 text-slate-600">/</span>
+            <a className="hover:text-white" href={siteConfig.emailHref}>{siteConfig.email}</a>
           </p>
         </div>
         <div>
-          <h2 className="text-sm font-semibold text-white">导航</h2>
+          <p className="text-sm font-semibold text-white">导航</p>
           <ul className="mt-4 grid gap-2 text-sm">
             {navigation.map((item) => (
               <li key={item.href}><Link href={item.href} className="hover:text-white">{item.label}</Link></li>
@@ -37,10 +37,10 @@ export function SiteFooter() {
           </ul>
         </div>
         <div>
-          <h2 className="text-sm font-semibold text-white">业务</h2>
+          <p className="text-sm font-semibold text-white">产品</p>
           <ul className="mt-4 grid gap-2 text-sm">
-            {business.map((item) => (
-              <li key={item.href}><Link href={item.href} className="hover:text-white">{item.label}</Link></li>
+            {products.map((product) => (
+              <li key={product.slug}><Link href={product.href} className="hover:text-white">{product.name}</Link></li>
             ))}
           </ul>
         </div>
@@ -54,7 +54,7 @@ export function SiteFooter() {
             rel="noopener noreferrer"
             className="hover:text-white"
           >
-            赣ICP备2026010561号-2
+            {siteConfig.icp}
           </a>
           <span>{siteConfig.domain}</span>
         </div>
