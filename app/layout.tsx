@@ -1,40 +1,30 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, Space_Grotesk } from "next/font/google";
 import { siteConfig } from "@/config/site";
-import { Providers } from "./providers";
+import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
+import { JsonLd } from "@/components/site/json-ld";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import "./globals.css";
 
-const display = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["500", "600"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const mono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-ibm",
-  display: "swap",
-});
+const title = "码上云 — 面向中小企业的软件外包与数字化交付";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: "码上云 — 面向中小企业的软件外包与数字化交付",
+    default: title,
     template: "%s",
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
-  openGraph: {
-    title: "码上云 — 面向中小企业的软件外包与数字化交付",
-    description: siteConfig.description,
-    url: siteConfig.url,
-    siteName: siteConfig.name,
-    locale: "zh_CN",
-    type: "website",
+  authors: [{ name: siteConfig.legalName, url: `${siteConfig.url}/` }],
+  creator: siteConfig.legalName,
+  publisher: siteConfig.legalName,
+  icons: {
+    icon: [
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
 };
 
@@ -44,16 +34,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="zh-CN" className={`h-full antialiased ${display.variable} ${mono.variable}`}>
+    <html lang="zh-CN" className="h-full antialiased">
       <body className="flex min-h-full flex-col bg-white text-slate-900">
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-white">
           跳到主要内容
         </a>
-        <Providers>
-          <SiteHeader />
-          {children}
-          <SiteFooter />
-        </Providers>
+        <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
+        <SiteHeader />
+        {children}
+        <SiteFooter />
       </body>
     </html>
   );

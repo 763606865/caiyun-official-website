@@ -42,17 +42,20 @@ export function CaseVisual({
   label,
   title,
   featured = false,
+  titleAs = "p",
 }: {
   tone: keyof typeof visualTones;
   label: string;
   title: string;
   featured?: boolean;
+  titleAs?: "p" | "h2" | "h3";
 }) {
+  const Title = titleAs;
   return (
     <div className={`relative flex flex-col justify-end overflow-hidden p-6 ${featured ? "min-h-72" : "aspect-[16/10]"} ${visualTones[tone]}`}>
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_88%_12%,rgba(255,255,255,0.28),transparent_42%)]" />
       <p className="relative font-mono text-xs tracking-wider uppercase opacity-70">{label}</p>
-      <p className="relative mt-1 font-semibold text-xl leading-snug">{title}</p>
+      <Title className="relative mt-1 font-semibold text-xl leading-snug">{title}</Title>
     </div>
   );
 }

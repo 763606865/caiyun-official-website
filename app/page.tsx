@@ -1,20 +1,22 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Building2, Sparkles, Workflow } from "lucide-react";
 import { CaseVisual, CtaBand, TagList } from "@/components/site/marketing";
+import { siteConfig } from "@/config/site";
+import { products } from "@/config/products";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "码上云 — 面向中小企业的软件外包与数字化交付",
+  description: siteConfig.description,
+  path: "/",
+});
 
 const services = [
   { href: "/services#web", title: "企业 Web 应用", text: "官网、业务门户与客户自助入口，兼顾品牌呈现与可扩展结构。", tone: "border-l-blue-600 hover:bg-blue-50" },
   { href: "/services#admin", title: "管理系统", text: "订单、库存、权限与内部协作后台，围绕真实岗位流程设计。", tone: "border-l-violet-600 hover:bg-violet-50" },
   { href: "/services#api", title: "后端与 API", text: "稳定接口、数据同步与第三方集成，让系统之间可协作。", tone: "border-l-cyan-400 hover:bg-cyan-50" },
   { href: "/services#ops", title: "持续运营", text: "上线后的缺陷响应、小需求迭代与监控维护，保持系统可用。", tone: "border-l-amber-400 hover:bg-amber-50" },
-];
-
-const cases = [
-  { tone: "blue" as const, label: "01", title: "彩云 OA 系统", text: "把审批、通知和权限收进同一套办公协同系统，减少表格和即时消息来回传。", tags: ["办公协同", "Web / App"] },
-  { tone: "cyan" as const, label: "02", title: "彩云在线教培", text: "面向教培机构的在线课堂，同时支持直播课和录播课，方便排课、上课和回看。", tags: ["直播课", "录播课"] },
-  { tone: "violet" as const, label: "03", title: "彩云医疗系统", text: "覆盖医院挂号、诊所就诊和健康体检，并与医院现有 HIS 对接，避免另起一套孤岛。", tags: ["挂号就诊", "HIS 对接"] },
-  { tone: "amber" as const, label: "04", title: "MES 系统", text: "面向生产现场的制造执行系统，把工单、工序和现场进度放在同一条链路上。", tags: ["制造执行", "现场协同"] },
-  { tone: "ink" as const, label: "05", title: "企业官网 CMS", text: "给企业官网一套可运营的内容系统，栏目、页面和发布流程由业务人员自己维护。", tags: ["官网", "内容发布"] },
 ];
 
 const tiles = [
@@ -139,14 +141,16 @@ export default function HomePage() {
           <h2 className="mt-2 text-3xl font-semibold tracking-tight">五个已经在做的产品方向</h2>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-600">这些是码上云手头的项目，用来说明我们交付过的业务类型。页面不写未经确认的客户名称和成果数字。</p>
           <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {cases.map((item) => (
-              <article key={item.title} className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-                <CaseVisual tone={item.tone} label={item.label} title={item.title} />
-                <div className="flex flex-1 flex-col gap-3 p-5">
-                  <p className="text-sm leading-7 text-slate-600">{item.text}</p>
-                  <TagList tags={item.tags} />
-                </div>
-              </article>
+            {products.map((item) => (
+              <Link key={item.slug} href={item.href} className="overflow-hidden rounded-xl border border-slate-200 bg-white hover:border-primary">
+                <article className="h-full">
+                  <CaseVisual tone={item.tone} label={item.indexLabel} title={item.name} titleAs="h3" />
+                  <div className="flex flex-1 flex-col gap-3 p-5">
+                    <p className="text-sm leading-7 text-slate-600">{item.summary}</p>
+                    <TagList tags={[...item.homeTags]} />
+                  </div>
+                </article>
+              </Link>
             ))}
           </div>
           <Link href="/cases" className="mt-8 inline-flex min-h-11 items-center rounded-lg border border-slate-300 bg-white px-5 text-sm font-semibold hover:border-primary">查看全部产品案例</Link>

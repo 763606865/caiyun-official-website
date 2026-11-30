@@ -1,6 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import Link from "next/link";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Alert } from "@/components/ui/alert";
@@ -97,7 +98,7 @@ export function CustomerRequirementForm() {
         <label className="flex items-start gap-2 text-xs leading-5 text-slate-500">
           <input type="checkbox" className="mt-0.5" aria-invalid={Boolean(errors.privacy_accepted)} {...register("privacy_accepted")} />
           <span>
-            我已阅读并同意隐私政策，授权{siteConfig.legalName}与我联系
+            我已阅读并同意<Link href="/privacy/" className="mx-1 text-primary underline-offset-2 hover:underline">隐私政策</Link>，授权{siteConfig.legalName}与我联系
             {errors.privacy_accepted ? <span className="mt-1 block text-rose-600">{errors.privacy_accepted.message}</span> : null}
           </span>
         </label>
