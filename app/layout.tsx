@@ -26,6 +26,13 @@ export const metadata: Metadata = {
     ],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
+  other: {
+    "baidu-site-verification": "codeva-54XBSuPtkY",
+    "360-site-verification": "1cb8d33aa4c462ec86b19e4e108a38d2",
+    "shenma-site-verification": "98d0562a379ca056084e3017d9835d77_1796029217",
+    "sogou_site_verification": "3vJamQDcxQ",
+    "bytedance-verification-code": "okSM35R+sdkWJNFcwWJ+",
+  },
 };
 
 export default function RootLayout({
