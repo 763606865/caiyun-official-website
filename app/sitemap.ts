@@ -4,7 +4,7 @@ import { absoluteUrl } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
-const updated = new Date("2026-11-30T00:00:00.000Z");
+const updated = new Date("2026-12-01T00:00:00.000Z");
 
 const pages: Array<{
   path: string;

@@ -137,9 +137,9 @@ export default function HomePage() {
 
       <section className="border-y border-slate-200 bg-slate-50">
         <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
-          <p className="text-sm font-semibold text-primary">产品与案例</p>
+          <p className="text-sm font-semibold text-primary">产品方向</p>
           <h2 className="mt-2 text-3xl font-semibold tracking-tight">五个已经在做的产品方向</h2>
-          <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-600">这些是码上云手头的项目，用来说明我们交付过的业务类型。页面不写未经确认的客户名称和成果数字。</p>
+          <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-600">这五条是码上云可以交付的产品方向，用来说明业务类型。页面不写未经确认的客户名称和成果数字。</p>
           <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {products.map((item) => (
               <Link key={item.slug} href={item.href} className="overflow-hidden rounded-xl border border-slate-200 bg-white hover:border-primary">
@@ -153,7 +153,7 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
-          <Link href="/cases" className="mt-8 inline-flex min-h-11 items-center rounded-lg border border-slate-300 bg-white px-5 text-sm font-semibold hover:border-primary">查看全部产品案例</Link>
+          <Link href="/cases" className="mt-8 inline-flex min-h-11 items-center rounded-lg border border-slate-300 bg-white px-5 text-sm font-semibold hover:border-primary">查看全部产品方向</Link>
         </div>
       </section>
 

@@ -1,11 +1,44 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-export function PageHero({ eyebrow, title, lead }: { eyebrow: string; title: string; lead: string }) {
+export function Breadcrumb({ items }: { items: readonly { label: string; href: string }[] }) {
+  return (
+    <nav aria-label="面包屑">
+      <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-500">
+        {items.map((item, index) => {
+          const last = index === items.length - 1;
+          return (
+            <li key={item.href} className="flex items-center gap-2">
+              {index > 0 ? <span aria-hidden className="text-slate-300">/</span> : null}
+              {last ? (
+                <span aria-current="page" className="text-slate-700">{item.label}</span>
+              ) : (
+                <Link href={item.href} className="hover:text-primary">{item.label}</Link>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
+  );
+}
+
+export function PageHero({
+  eyebrow,
+  title,
+  lead,
+  breadcrumb,
+}: {
+  eyebrow: string;
+  title: string;
+  lead: string;
+  breadcrumb?: readonly { label: string; href: string }[];
+}) {
   return (
     <section className="border-b border-slate-200 bg-[radial-gradient(ellipse_at_0%_0%,rgba(34,211,238,0.2),transparent_42%),radial-gradient(ellipse_at_100%_0%,rgba(124,58,237,0.14),transparent_40%),linear-gradient(180deg,#eef4ff,#f8fafc)]">
       <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-16">
-        <p className="text-sm font-semibold text-primary">{eyebrow}</p>
+        {breadcrumb ? <Breadcrumb items={breadcrumb} /> : null}
+        <p className={`text-sm font-semibold text-primary ${breadcrumb ? "mt-4" : ""}`}>{eyebrow}</p>
         <h1 className="mt-3 max-w-3xl text-4xl font-semibold leading-tight tracking-tight text-slate-950 sm:text-5xl">{title}</h1>
         <p className="mt-4 max-w-2xl text-base leading-8 text-slate-600">{lead}</p>
       </div>
