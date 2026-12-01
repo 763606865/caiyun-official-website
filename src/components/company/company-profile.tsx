@@ -20,7 +20,7 @@ const cases = products.map((product) => ({
   icon: productIcons[product.slug],
 }));
 const locations = ["北京", "上海", "武汉", "南京", "重庆", "昆明", "贵州", "长沙", "厦门", "深圳"];
-const labels = ["公司简介", "合作优势", "项目案例", "独立部署", "交付流程", "服务网络"];
+const labels = ["公司简介", "合作优势", "产品方向", "独立部署", "交付流程", "服务网络"];
 
 export function CompanyProfile() {
   const [selected, setSelected] = useState(0);
@@ -54,11 +54,11 @@ export function CompanyProfile() {
     </section>
     <section id="strength" data-panel className={`${styles.panel} ${styles.light}`}>
       <div className={styles.inner}><p className={styles.kicker}>01 / 为什么选择码上云</p><h2>选软件伙伴，先看这三件事</h2><div className={styles.three}>
-        {[{ icon: ClipboardCheck, title: "有案例", text: "五条产品线", detail: "方案看得见" }, { icon: ShieldCheck, title: "能独立部署", text: "系统部署在客户环境", detail: "数据管理更自主" }, { icon: Wrench, title: "能长期服务", text: "从开发到上线维护", detail: "业务变化有人跟进" }].map(({ icon: Icon, title, text, detail }) => <article key={title} className={styles.card}><Icon className={styles.bigIcon} strokeWidth={1.3} /><h3>{title}</h3><p>{text}</p><span>{detail}</span></article>)}
+        {[{ icon: ClipboardCheck, title: "有方向", text: "五条产品线", detail: "方案看得见" }, { icon: ShieldCheck, title: "能独立部署", text: "系统部署在客户环境", detail: "数据管理更自主" }, { icon: Wrench, title: "能长期服务", text: "从开发到上线维护", detail: "业务变化有人跟进" }].map(({ icon: Icon, title, text, detail }) => <article key={title} className={styles.card}><Icon className={styles.bigIcon} strokeWidth={1.3} /><h3>{title}</h3><p>{text}</p><span>{detail}</span></article>)}
       </div><p className={styles.note}>用项目实践、交付过程与持续服务，建立合作信任。</p></div>
     </section>
     <section id="projects" data-panel className={styles.panel}>
-      <div className={styles.inner}><p className={styles.kicker}>02 / 项目案例</p><h2>您熟悉的业务，我们有项目积累</h2><div className={styles.tabs} role="group" aria-label="选择项目方向">{cases.map(({ product, icon: Icon }, index) => <button key={product.slug} aria-pressed={selected === index} className={selected === index ? styles.selected : ""} onClick={() => setSelected(index)}><Icon size={24} />{product.navLabel}</button>)}</div>
+      <div className={styles.inner}><p className={styles.kicker}>02 / 产品方向</p><h2>您熟悉的业务，我们有项目积累</h2><div className={styles.tabs} role="group" aria-label="选择项目方向">{cases.map(({ product, icon: Icon }, index) => <button key={product.slug} aria-pressed={selected === index} className={selected === index ? styles.selected : ""} onClick={() => setSelected(index)}><Icon size={24} />{product.navLabel}</button>)}</div>
         <div className={styles.caseVisual} key={item.product.slug}><div className={styles.caseHeading}><item.icon size={40} /><h3>{item.product.aboutTitle}</h3></div><div className={styles.flow}>{item.product.aboutSteps.map((step, index) => <div key={step} className={styles.flowStep}><span className={styles.number}>{String(index + 1).padStart(2, "0")}</span><strong>{step}</strong>{index < 3 && <ArrowRight className={styles.connector} />}</div>)}</div><p className={styles.caption}>业务流程示意，非真实客户系统截图；具体功能按项目需求确定。</p><Link href={item.product.href} className={styles.caseLink}>了解{item.product.name} <ArrowRight size={18} /></Link></div>
       </div>
     </section>

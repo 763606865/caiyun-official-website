@@ -5,7 +5,7 @@ import { BrandLogo } from "./brand-logo";
 
 const navigation = [
   { label: "服务", href: "/services" },
-  { label: "案例", href: "/cases" },
+  { label: "产品方向", href: "/cases" },
   { label: "关于", href: "/about" },
   { label: "联系", href: "/contact" },
   { label: "隐私政策", href: "/privacy" },

@@ -4,7 +4,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 
 export const metadata: Metadata = {
   title: "页面不存在 — 码上云",
-  description: "这个地址在码上云官网没有对应页面。可以返回首页，或从服务、案例和联系页继续浏览。",
+  description: "这个地址在码上云官网没有对应页面。可以返回首页，或从服务、产品方向和联系页继续浏览。",
   robots: { index: false, follow: true },
 };
 

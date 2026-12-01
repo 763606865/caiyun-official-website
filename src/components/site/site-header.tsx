@@ -10,7 +10,7 @@ import { BrandLogo } from "./brand-logo";
 const navigation = [
   { label: "首页", href: "/" },
   { label: "服务", href: "/services" },
-  { label: "案例", href: "/cases" },
+  { label: "产品方向", href: "/cases" },
   { label: "公司简介", href: "/about" },
 ];
 
@@ -75,7 +75,7 @@ export function SiteHeader() {
                   </Link>
                 ))}
                 <Link href="/cases" onClick={closeMenus} className="mt-1 block border-t border-slate-100 px-3 py-2 text-sm font-medium text-primary">
-                  全部产品案例
+                  全部产品方向
                 </Link>
               </div>
             ) : null}
