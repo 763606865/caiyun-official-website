@@ -22,6 +22,9 @@ export function SiteFooter() {
           <p className="mt-5 max-w-sm text-sm leading-7 text-slate-400">
             {siteConfig.legalName}。软件外包与多端交付：Web、微信小程序、Android、iOS、鸿蒙。产品覆盖 OA、教培、医疗、MES 与官网 CMS。
           </p>
+          <address className="mt-4 max-w-sm text-balance text-sm not-italic leading-7 text-slate-300">
+            {siteConfig.address.full}
+          </address>
           <p className="mt-4 text-sm leading-7">
             <a className="hover:text-white" href={siteConfig.phoneHref}>{siteConfig.phone}</a>
             <span className="mx-2 text-slate-600">/</span>
