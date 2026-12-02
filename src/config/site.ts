@@ -19,7 +19,7 @@ export const siteConfig = {
   phoneHref: "tel:+8616601063460",
   email: "support@codingcloud.com.cn",
   emailHref: "mailto:support@codingcloud.com.cn",
-  icp: "赣ICP备2026010561号-2",
+  icp: "赣ICP备2026023125号-2",
   domain: "www.codingcloud.com.cn",
   url: "https://www.codingcloud.com.cn",
   locale: "zh_CN",
